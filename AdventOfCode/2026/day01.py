@@ -2,12 +2,12 @@ from libs import *
 
 # Parse input
 
-data = read("e")
+crates_id = [int(n) for n in read_lines("i")]
 
 # Part 1
 
-part_one(data)
+part_one(prod(n for (n, _) in Counter(crates_id).most_common(3)))
 
 # Part 2
 
-part_two(0)
+part_two(prod(n for (n, _) in islice(reversed(Counter(crates_id).most_common()), 3)))
