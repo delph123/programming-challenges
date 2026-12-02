@@ -2,12 +2,30 @@ from libs import *
 
 # Parse input
 
-data = read("e")
+waypoints = "roygbv"
+program = read("i")
 
 # Part 1
 
-part_one(data)
+
+def dist(s, t):
+    d = waypoints.index(t) - waypoints.index(s)
+    return len(waypoints) + d if d <= 0 else d
+
+
+def robot_distance(prog):
+    return sum(dist(s, t) for (s, t) in pairwise(prog))
+
+
+part_one(robot_distance("r" + program))
 
 # Part 2
 
-part_two(0)
+
+def optimized_robot_distance(prog):
+    # unoptimized path (non-maximal jumps)
+    p = sorted(Counter(prog), key=lambda x: "rvbgyo".index(x))
+    return robot_distance(p) + len(waypoints) * (len(prog) - len(p))
+
+
+part_two(optimized_robot_distance("r" + program))
