@@ -3,7 +3,7 @@ from libs import *
 # Parse input
 
 waypoints = "roygbv"
-program = read("i")
+program = read("example")
 
 # Part 1
 
