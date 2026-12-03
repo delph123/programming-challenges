@@ -2,7 +2,7 @@ from libs import *
 
 # Parse input
 
-crates_id = [int(n) for n in read_lines("i")]
+crates_id = [int(n) for n in read_lines("example")]
 
 # Part 1
 
