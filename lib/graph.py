@@ -67,10 +67,10 @@ class Graph(Generic[V]):
 
     def __contains__(self, e):
         if isinstance(e, tuple):
-            (a, b) = e
+            a, b = e
             return a in self.neighbors_map and b in self.neighbors_map[a]
         else:
-            e in self.neighbors_map
+            return e in self.neighbors_map
 
     def __getitem__(self, n):
         return self.neighbors_map[n]
