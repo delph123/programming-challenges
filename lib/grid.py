@@ -20,6 +20,9 @@ class Point:
         if isinstance(x, complex) and y is None:
             self.x = int(x.real)
             self.y = int(x.imag)
+        elif isinstance(x, tuple) and y is None and len(x) == 2:
+            self.x = int(x[0])
+            self.y = int(x[1])
         elif y is not None:
             self.x = int(x)
             self.y = int(y)
