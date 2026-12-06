@@ -2,7 +2,7 @@ from libs import *
 
 # Parse input
 
-lights_connections = [l.split("-") for l in read_lines("i")]
+lights_connections = [l.split("-") for l in read_lines("example")]
 lights_connections = Graph.undirected(
     {int(a): {int(n) for n in b.split(",")} for (a, b) in lights_connections}
 )
@@ -18,20 +18,23 @@ def build_puzzle(pieces: Graph):
         n for (n, edges) in pieces.neighbors_map.items() if len(edges) == 2
     )
     p[Point(1, 0)] = next(iter(pieces[p[Point.ZERO]]))
-    used = {p[Point.ZERO], p[Point(1, 0)]}
+    remaining = set(pieces.nodes()) - {p[Point.ZERO], p[Point(1, 0)]}
     for y in range(size):
         for x in range(size):
             if (p[Point(x, y)]) != -1:
                 continue
-            candidates = set(pieces.neighbors(p[Point(x - 1, y)], pieces.nodes()))
-            if Point(x, y - 1) in p:
+            candidates = set(remaining)
+            if x > 0:
+                candidates &= pieces[p[Point(x - 1, y)]]
+            if y > 0:
                 candidates &= pieces[p[Point(x, y - 1)]]
-            candidates -= used
-            if len(candidates) > 1:
+            if x == 0 or y == 0:
+                # We are in a border, we can exclude non-border pieces
                 p[Point(x, y)] = next(c for c in candidates if len(pieces[c]) != 4)
             else:
+                # There will always be a single candidate remaining
                 p[Point(x, y)] = next(iter(candidates))
-            used.add(p[Point(x, y)])
+            remaining.remove(p[Point(x, y)])
     return p
 
 
