@@ -1,4 +1,5 @@
 import cmath
+from collections.abc import Sequence
 from sys import float_info
 from copy import deepcopy
 from .tools import (
@@ -20,7 +21,7 @@ class Point:
         if isinstance(x, complex) and y is None:
             self.x = int(x.real)
             self.y = int(x.imag)
-        elif isinstance(x, tuple) and y is None and len(x) == 2:
+        elif isinstance(x, Sequence) and y is None and len(x) == 2:
             self.x = int(x[0])
             self.y = int(x[1])
         elif y is not None:
