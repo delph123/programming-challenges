@@ -2,7 +2,7 @@ from libs import *
 
 # Parse input
 
-coordinates = [Point(*(int(n) for n in r.split(", "))) for r in read_lines("i")]
+coordinates = [Point(*(int(n) for n in r.split(", "))) for r in read_lines("example")]
 
 p_min = Point(min(c.x for c in coordinates), min(c.y for c in coordinates))
 p_max = Point(max(c.x for c in coordinates), max(c.y for c in coordinates))
