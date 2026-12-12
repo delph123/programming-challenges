@@ -29,13 +29,13 @@ class Unit:
     attack_power: int = 3
     hit_points: int = 200
 
-    def __lt__(self, other: Unit):
+    def __lt__(self, other: "Unit"):
         return (self.position.y, self.position.x) < (other.position.y, other.position.x)
 
     def is_dead(self):
         return self.hit_points <= 0
 
-    def find_attack_target(self, enemies: Units):
+    def find_attack_target(self, enemies: "Units"):
         e = enemies.find_all(
             enemies.filter(position=[self.position + p for p in Point.UDLR.values()])
         )
@@ -50,13 +50,13 @@ class Unit:
         next_move = min(solution.nodes_by_distance()[1], key=lambda p: (p.y, p.x))
         return (solution.cost(), p.y, p.x, next_move)
 
-    def move(self, battle_ground: Grid, enemies: Units):
-        move_target = set(
+    def move(self, battle_ground: Grid, enemies: "Units"):
+        move_target = {
             e.position + p
             for e in enemies
             for p in Point.UDLR.values()
             if battle_ground[e.position + p] == "."
-        )
+        }
 
         if len(move_target) == 0:
             return None
@@ -81,7 +81,7 @@ class Unit:
         if self.is_dead():
             battle_ground[self.position] = "."
 
-    def turn(self, battle_ground: Grid, enemies: Units):
+    def turn(self, battle_ground: Grid, enemies: "Units"):
         if self.is_dead() or len(enemies) == 0:
             return
         e = self.find_attack_target(enemies)
@@ -121,9 +121,9 @@ def combat_outcome(battle_ground: Grid, attack_power=3):
     elves = [Unit(sp, p, "E", attack_power) for p in battle_ground.find_all(ELF)]
     units = Units(goblins + elves)
     completed = False
-    round = 0
+    rnd = 0
     while not completed:
-        round += 1
+        rnd += 1
         for u in units:
             enemies = units.by_kind(GOBLIN if u.kind == ELF else ELF)
             if len(enemies) == 0:
@@ -135,11 +135,11 @@ def combat_outcome(battle_ground: Grid, attack_power=3):
                 break
 
     # print(
-    #     f"After {round} rounds with attack power {attack_power}: {len(units.by_kind(ELF))} elves survived."
+    #     f"After {rnd} rounds with attack power {attack_power}: {len(units.by_kind(ELF))} elves survived."
     # )
 
     if attack_power == 3 or len(units.by_kind(ELF)) == len(elves):
-        return (round - 1) * sum(u.hit_points for u in units)
+        return (rnd - 1) * sum(u.hit_points for u in units)
     else:
         return 0
 
