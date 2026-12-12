@@ -7,7 +7,7 @@ def adjacent(start, neighbors):
     frontier = {start}
     while frontier:
         visited |= frontier
-        frontier = set(e for f in frontier for e in neighbors(f)) - visited
+        frontier = {e for f in frontier for e in neighbors(f)} - visited
     return visited
 
 
@@ -27,7 +27,7 @@ def group_by_distance(neighbors, start):
     while frontier:
         nodes.append(frontier)
         visited |= frontier
-        frontier = set(e for f in frontier for e in neighbors(f) if e not in visited)
+        frontier = {e for f in frontier for e in neighbors(f) if e not in visited}
     return nodes
 
 

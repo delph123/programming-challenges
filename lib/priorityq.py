@@ -11,8 +11,7 @@
 # Authors:
 #   Edward L. Platt <ed@elplatt.com>
 
-"""Priority queue class with updatable priorities.
-"""
+"""Priority queue class with updatable priorities."""
 
 import heapq
 
@@ -64,7 +63,7 @@ class MappedQueue(object):
     def __init__(self, data=[]):
         """Priority queue class with updatable priorities."""
         self.h = list(data)
-        self.d = dict()
+        self.d = {}
         self._heapify()
 
     def __len__(self):
@@ -73,7 +72,7 @@ class MappedQueue(object):
     def _heapify(self):
         """Restore heap invariant and recalculate map."""
         heapq.heapify(self.h)
-        self.d = dict([(elt, pos) for pos, elt in enumerate(self.h)])
+        self.d = {elt: pos for pos, elt in enumerate(self.h)}
         if len(self.h) != len(self.d):
             raise AssertionError("Heap contains duplicate elements")
 

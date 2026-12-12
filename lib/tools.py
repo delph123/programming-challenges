@@ -52,12 +52,10 @@ def cycle(iterable, times=None):
 
     if times is None:
         while saved:
-            for element in saved:
-                yield element
+            yield from saved
     else:
         for _ in range(1, times):
-            for element in saved:
-                yield element
+            yield from saved
 
 
 def compose(functions, *initial_args, repeat=1):

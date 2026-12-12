@@ -55,7 +55,7 @@ class PathSolution(Generic[T]):
         while curr:
             for c in curr:
                 nodes_by_dist[c.cost].add(c.node)
-            curr = set(p for n in curr for p in n.predecessors)
+            curr = {p for n in curr for p in n.predecessors}
         return nodes_by_dist
 
     def all_paths(self):

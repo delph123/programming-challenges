@@ -195,8 +195,7 @@ class Grid:
 
     def values(self):
         for row in self.content:
-            for v in row:
-                yield v
+            yield from row
 
     def items(self):
         for y, row in enumerate(self.content):
@@ -227,7 +226,7 @@ class Grid:
         return sum(sum(1 for v in row if v == val) for row in self.content)
 
     def find_all(self, val):
-        return set(p for (p, v) in self.items() if v == val)
+        return {p for (p, v) in self.items() if v == val}
 
     def hflip(self):
         return Grid(horizontal_flip(self.content))

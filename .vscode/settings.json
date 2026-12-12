@@ -1,5 +1,14 @@
 {
     "github.copilot.enable": {
         "*": false
-    }
+    },
+    "cSpell.words": [
+        "astar",
+        "bron_kerbosch",
+        "hflip",
+        "powerset",
+        "priorityq",
+        "UDLR",
+        "vflip"
+    ]
 }
