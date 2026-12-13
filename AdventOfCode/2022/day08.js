@@ -1,6 +1,6 @@
 const { part_one, part_two, sum, readLines } = require("../../common/aoc");
 
-const treeMap = readLines("i").map((s) => [...s].map((i) => parseInt(i)));
+const treeMap = readLines("example").map((s) => [...s].map((i) => parseInt(i)));
 
 part_one(
     sum(
