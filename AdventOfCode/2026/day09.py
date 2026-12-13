@@ -2,7 +2,7 @@ from libs import *
 
 # Parse input
 
-mainboard = read_grid("i")
+mainboard = read_grid("example")
 
 # Part 1
 
