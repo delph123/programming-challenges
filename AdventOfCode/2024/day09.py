@@ -2,7 +2,7 @@ from libs import *
 
 # Parse input
 
-disk_map = [int(d) for d in read("i")]
+disk_map = [int(d) for d in read("example")]
 
 # Part 1
 
@@ -17,7 +17,7 @@ def memorymap():
 
 
 def compact(mm: list[list[list[int]]]):
-    (x, y) = (0, 0)
+    x, y = (0, 0)
     while len(mm) - 1 > x:
         v = mm[-1][0].pop()
         mm[x][1][y] = v
@@ -52,7 +52,7 @@ def memorymap_v2():
 def compact_v2(mm: list[list[list[int]]]):
     for l0, f, _ in reversed(mm):
         try:
-            (l, _, b) = next(filter(lambda x: len(x[2]) >= len(f), mm[: f[0]]))
+            l, _, b = next(filter(lambda x: len(x[2]) >= len(f), mm[: f[0]]))
             l.extend(f)
             for i in range(len(f)):
                 b.pop()
