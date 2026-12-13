@@ -2,7 +2,7 @@ from libs import *
 
 # Parse input
 
-coordinates = [l.split(",") for l in read_lines("i")]
+coordinates = [l.split(",") for l in read_lines("example")]
 coordinates = [tuple(int(n) for n in c) for c in coordinates]
 
 # Part 1
