@@ -2,7 +2,7 @@ from libs import *
 
 # Parse input
 
-seed, pw_start, pw_len = read_lines("i")
+seed, pw_start, pw_len = read_lines("example")
 seed = seed.split(": ")[1]
 pw_start = int(pw_start.split(": ")[1])
 pw_len = int(pw_len.split(": ")[1])
