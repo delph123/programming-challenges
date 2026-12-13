@@ -3,7 +3,7 @@ from libs import *
 # Parse file
 
 connections_graph = Graph.undirected(
-    {l.split(": ")[0]: set(l.split(": ")[1].split()) for l in read_lines("i")}
+    {l.split(": ")[0]: set(l.split(": ")[1].split()) for l in read_lines("example")}
 )
 
 
