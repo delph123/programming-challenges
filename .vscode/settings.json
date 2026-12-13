@@ -6,6 +6,7 @@
         "astar",
         "bron_kerbosch",
         "hflip",
+        "mainboard",
         "powerset",
         "priorityq",
         "UDLR",
