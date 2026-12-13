@@ -14,7 +14,7 @@ import re
 from collections import deque, Counter, defaultdict
 from itertools import count, accumulate, batched, groupby, islice, pairwise, zip_longest
 from itertools import product, permutations, combinations, combinations_with_replacement
-from functools import cache, reduce, cmp_to_key, partial
+from functools import cache, reduce, cmp_to_key, partial, total_ordering
 from operator import itemgetter, attrgetter
 from math import sqrt, prod, floor, ceil, copysign, gcd
 from hashlib import md5
