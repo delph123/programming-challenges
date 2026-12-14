@@ -18,5 +18,5 @@ from functools import cache, reduce, cmp_to_key, partial, total_ordering
 from operator import itemgetter, attrgetter
 from math import sqrt, prod, floor, ceil, copysign, gcd
 from hashlib import md5
-from dataclasses import dataclass
+from dataclasses import dataclass, field, InitVar
 from copy import deepcopy
