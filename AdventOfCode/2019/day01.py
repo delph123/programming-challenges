@@ -2,12 +2,25 @@ from libs import *
 
 # Parse input
 
-data = read("e")
+masses = [int(n) for n in read_lines("i")]
 
 # Part 1
 
-part_one(data)
+
+def fuel(m):
+    return m // 3 - 2
+
+
+part_one(sum(fuel(m) for m in masses))
 
 # Part 2
 
-part_two(data)
+
+def fuel_p2(m):
+    r = fuel(m)
+    if r <= 0:
+        return 0
+    return r + fuel_p2(r)
+
+
+part_two(sum(fuel_p2(m) for m in masses))
