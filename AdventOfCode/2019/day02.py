@@ -10,4 +10,4 @@ part_one(data)
 
 # Part 2
 
-part_two(data)
+part_two(0)
