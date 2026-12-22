@@ -103,3 +103,11 @@ def create_matcher(rules: list[str]):
         return text
 
     return matcher
+
+
+def split_or_duplicate(text, sep):
+    r = text.split(sep)
+    if len(r) == 1:
+        return [r[0], r[0]]
+    else:
+        return r
