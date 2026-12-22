@@ -2,7 +2,7 @@ from libs import *
 
 # Parse input
 
-masses = [int(n) for n in read_lines("i")]
+masses = [int(n) for n in read_lines("example")]
 
 # Part 1
 
