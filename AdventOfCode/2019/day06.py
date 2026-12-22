@@ -2,14 +2,10 @@ from libs import *
 
 # Parse input
 
-orbits_raw = read("example").split("\n\n")
+orbits_p1, orbits_p2 = split_or_duplicate(read("example"), sep="\n\n")
 
-orbits_p1 = {l.split(")")[1]: l.split(")")[0] for l in orbits_raw[0].splitlines()}
-
-if read.from_example:
-    orbits_p2 = {l.split(")")[1]: l.split(")")[0] for l in orbits_raw[1].splitlines()}
-else:
-    orbits_p2 = {}
+orbits_p1 = {l.split(")")[1]: l.split(")")[0] for l in orbits_p1.splitlines()}
+orbits_p2 = {l.split(")")[1]: l.split(")")[0] for l in orbits_p2.splitlines()}
 
 # Part 1
 
@@ -50,4 +46,4 @@ def orbital_transfers(orbits, src, tgt):
     return a[1 : -common + 1] + list(reversed(b[:-common]))
 
 
-part_two(len(orbital_transfers(orbits_p1 | orbits_p2, "YOU", "SAN")))
+part_two(len(orbital_transfers(orbits_p2, "YOU", "SAN")))
