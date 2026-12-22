@@ -11,7 +11,6 @@ from .tools import (
 
 
 class Point:
-
     ZERO: "Point"
     UDLR: dict[str, "Point"]
     DIAGONALS: dict[str, "Point"]
@@ -112,6 +111,12 @@ class Point:
     def coordinates(self, origin: int = 0):
         return (origin + self.x, origin + self.y)
 
+    def phase(self, other=None):
+        if other is None:
+            return cmath.phase(complex(self))
+        else:
+            return cmath.phase(complex(self) / complex(other))
+
 
 Point.ZERO = Point(0, 0)
 Point.UDLR = {"^": Point(0, -1), "v": Point(0, 1), "<": Point(-1, 0), ">": Point(1, 0)}
@@ -129,7 +134,6 @@ if __name__ == "__main__":
 
 
 class Grid:
-
     def __init__(self, content):
         self.content = content
 
