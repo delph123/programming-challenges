@@ -117,6 +117,12 @@ class Point:
         else:
             return cmath.phase(complex(self) / complex(other))
 
+    @classmethod
+    def clipping_box(cls, points):
+        box_min = cls(min(p.x for p in points), min(p.y for p in points))
+        box_max = cls(max(p.x for p in points), max(p.y for p in points))
+        return (box_min, box_max - box_min + cls(1, 1))
+
 
 Point.ZERO = Point(0, 0)
 Point.UDLR = {"^": Point(0, -1), "v": Point(0, 1), "<": Point(-1, 0), ">": Point(1, 0)}
