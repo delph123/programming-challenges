@@ -287,7 +287,7 @@ class Grid:
             sat[p] = self[p] + sat[p - py]
 
         for j in range(1, len(sat.content)):
-            for i in range(1, len(sat.content[i])):
+            for i in range(1, len(sat.content[j])):
                 p = Point(i, j)
                 sat[p] = self[p] + sat[p - px] + sat[p - py] - sat[p - pxy]
 
