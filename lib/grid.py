@@ -102,6 +102,12 @@ class Point:
         else:
             return abs(self.x - other.x) + abs(self.y - other.y)
 
+    def area(self, other=None):
+        if other is None:
+            return abs(self.x) * abs(self.y)
+        else:
+            return (abs(other.x - self.x) + 1) * (abs(other.y - self.y) + 1)
+
     def get(self, grid):
         return grid[self.y][self.x]
 
