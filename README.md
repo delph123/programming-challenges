@@ -1,2 +1,3 @@
-# programming-challenges
-Play around with javascript to complete some programming challenges
+# Programming Challenges
+
+Playing around with python & javascript to complete some programming challenges
