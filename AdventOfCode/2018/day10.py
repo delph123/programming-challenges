@@ -13,24 +13,18 @@ def move(points, times):
     return [p + times * v for p, v in points]
 
 
-def clip(points):
-    p_min = Point(min(p.x for p in points), min(p.y for p in points))
-    p_max = Point(max(p.x for p in points), max(p.y for p in points))
-    return (p_min, p_max, (p_max - p_min).x * (p_max - p_min).y)
-
-
 def smallest_clip(points):
-    _, _, current_size = clip(move(points, 0))
+    _, current_size = Point.clipping_box(move(points, 0))
     for t in range(100000):
-        _, _, size = clip(move(points, t))
-        if size > current_size:
+        _, size = Point.clipping_box(move(points, t))
+        if size.area() > current_size.area():
             return t - 1
         current_size = size
 
 
 def draw(points):
-    p_min, p_max, _ = clip(points)
-    g = Grid.of_size(p_max.x - p_min.x + 1, p_max.y - p_min.y + 1).fill(" ")
+    p_min, p_size = Point.clipping_box(points)
+    g = Grid.of_size(p_size.x, p_size.y).fill(" ")
     for c in points:
         g[c - p_min] = "#"
     return g
