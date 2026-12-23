@@ -7,6 +7,15 @@ def divisors(n):
     return divs
 
 
+def sign(n: int):
+    if n > 0:
+        return 1
+    elif n < 0:
+        return -1
+    else:
+        return 0
+
+
 def solve_integer_linear_eq(a, b):
     """
     Solve a linear equation with coefficients and solutions all

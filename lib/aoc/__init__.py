@@ -17,7 +17,7 @@ from itertools import count, accumulate, batched, groupby, islice, pairwise, zip
 from itertools import product, permutations, combinations, combinations_with_replacement
 from functools import cache, reduce, cmp_to_key, partial, total_ordering
 from operator import itemgetter, attrgetter
-from math import sqrt, prod, floor, ceil, copysign, gcd
+from math import sqrt, prod, floor, ceil, copysign, gcd, lcm
 from hashlib import md5
 from dataclasses import dataclass, field, InitVar
 from copy import deepcopy
