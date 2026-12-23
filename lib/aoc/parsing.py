@@ -78,7 +78,7 @@ def transform(pattern, groups):
         )
 
 
-def create_matcher(rules: list[str]):
+def create_matcher(rules: list[tuple[str, any]]):
     """Basic matcher for parsing input files."""
     regexes = [
         (
