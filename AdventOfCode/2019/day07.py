@@ -96,11 +96,8 @@ part_one(best_amplifier(program_p1))
 class Looper:
     def drain(self, it):
         self.cache = []
-        while True:
-            try:
-                self.cache.append(next(it))
-            except StopIteration:
-                break
+        for v in it:
+            self.cache.append(v)
 
     def echo(self):
         i = 0
