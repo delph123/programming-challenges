@@ -26,13 +26,10 @@ class Robot:
 
     def start(self, starting_color):
         self.pannel[self.pos] = starting_color
-        while True:
-            try:
-                self.pannel[self.pos] = next(self.runner)
-                self.dir = self.dir.rotate(-90 + 180 * next(self.runner))
-                self.pos += self.dir
-            except StopIteration:
-                break
+        for color, dir in batched(self.runner, 2):
+            self.pannel[self.pos] = color
+            self.dir = self.dir.rotate(-90 + 180 * dir)
+            self.pos += self.dir
         return self
 
     def print_pannel(self):
