@@ -1,14 +1,14 @@
 from libs import *
 from intcode import IntCode
-import sys
 
 # Parse input
 
-program = [int(n) for n in read("input").split(",")]
+data = read("e")
 
 if read.from_example:
-    print_error("No example for this day.")
-    sys.exit(0)
+    grid = Grid(data.splitlines())
+else:
+    program = [int(n) for n in data.split(",")]
 
 # Part 1
 
@@ -26,7 +26,10 @@ def sum_alignment_parameters(program):
     return sum(p.x * p.y for p in intersections(Grid(disp)))
 
 
-part_one(sum_alignment_parameters(program))
+if read.from_example:
+    print_error("No example for part 1")
+else:
+    part_one(sum_alignment_parameters(program))
 
 # Part 2
 
@@ -87,11 +90,11 @@ def smallest_path(g):
     return min(paths(g), key=lambda p: len(p))
 
 
-def find_routine(path):
+def find_routine(path, size):
     path = [f"{a},{b}" for a, b in batched(path, 2)]
-    for i in range(1, 20):
+    for i in range(1, size // 4 + 1):
         a = path[:i]
-        if sum(len(h) for h in a) + i - 1 > 20:
+        if sum(len(h) for h in a) + i - 1 > size:
             break
         visited = set(range(i))
         for v in range(i, len(path)):
@@ -100,12 +103,12 @@ def find_routine(path):
             if path[v : v + i] == a:
                 visited |= set(range(v, v + i))
         b_idx = min(set(range(len(path))) - visited)
-        for j in range(1, 20):
+        for j in range(1, size // 4 + 1):
             if len(set(range(b_idx, b_idx + j)) - visited) < j:
                 break
             b = path[b_idx : b_idx + j]
             visited2 = visited | set(range(b_idx, b_idx + j))
-            if sum(len(h) for h in b) + j - 1 > 20:
+            if sum(len(h) for h in b) + j - 1 > size:
                 break
             for v in range(b_idx + j, len(path)):
                 if v in visited2:
@@ -120,7 +123,7 @@ def find_routine(path):
                 c_size += 1
             c = path[c_idx : c_idx + c_size]
             visited2 |= set(range(c_idx, c_idx + c_size))
-            if sum(len(h) for h in c) + c_size - 1 > 20:
+            if sum(len(h) for h in c) + c_size - 1 > size:
                 continue
             for v in range(c_idx + c_size, len(path)):
                 if v in visited2:
@@ -147,7 +150,7 @@ def find_routine(path):
                     v += len(c)
                     continue
                 print_error("WRONG")
-            if len(routine) > 10:
+            if 2 * len(routine) - 1 > size:
                 continue
             return tuple(",".join(h) for h in (routine, a, b, c))
 
@@ -181,7 +184,7 @@ class VacuumRobot:
     def __iter__(self):
         grid = Grid(self.disp.splitlines())
         # preview(grid)
-        instructions = find_routine(smallest_path(grid))
+        instructions = find_routine(smallest_path(grid), 20)
         for instr in instructions:
             yield from [ord(c) for c in instr]
             yield ord("\n")
@@ -189,4 +192,15 @@ class VacuumRobot:
         yield ord("\n")
 
 
-part_two(VacuumRobot().start(2).collected_dust)
+if read.from_example:
+    part_two("No example intcode to collect dust")
+    preview(
+        dict(
+            zip(
+                ["Main routine ", "Function A   ", "Function B   ", "Function C   "],
+                find_routine(smallest_path(grid), 12),
+            )
+        )
+    )
+else:
+    part_two(VacuumRobot().start(2).collected_dust)
