@@ -1,6 +1,7 @@
 import sys
 import inspect
 import re
+from typing import Literal
 from pathlib import Path
 from functools import partial
 from ..tools import replace_all, multi_replace
@@ -21,7 +22,7 @@ def sanitized(
 
 
 def read(
-    version,
+    version: Literal["e", "i", "example", "input"] | str,
     replace: list[tuple[str, str]] | None = None,
     ignore: list[str] | None = None,
 ):
@@ -57,14 +58,14 @@ def read(
 
 
 def read_lines(
-    version,
+    version: Literal["e", "i", "example", "input"] | str,
     replace: list[tuple[str, str]] | None = None,
     ignore: list[str] | None = None,
 ):
     return read(version, replace=replace, ignore=ignore).splitlines()
 
 
-def read_grid(version, cell_format=str):
+def read_grid(version: Literal["e", "i", "example", "input"] | str, cell_format=str):
     return Grid([[cell_format(c) for c in row] for row in read_lines(version)])
 
 
