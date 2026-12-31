@@ -18,11 +18,11 @@ class ComputerNetwork:
     def __init__(self, number_of_computers, wait_time=1):
         self.wait_time = wait_time
         self.computers = [Computer(self, i) for i in range(number_of_computers)]
-        self.natcomputer = NATComputer(self)
+        self.nat_computer = NATComputer(self)
 
     def get(self, n: int):
         if n == 255:
-            return self.natcomputer
+            return self.nat_computer
         else:
             return self.computers[n]
 
@@ -30,7 +30,7 @@ class ComputerNetwork:
         async with asyncio.TaskGroup() as self.tg:
             for c in self.computers:
                 self.tg.create_task(c.boot())
-            self.tg.create_task(self.natcomputer.boot())
+            self.tg.create_task(self.nat_computer.boot())
 
     def startup(self):
         asyncio.run(self.boot_all())
@@ -74,7 +74,6 @@ class Computer:
                 dest, x, y = batch
                 # print(f"Sending ({x}, {y}) from {self.address} to {dest}")
                 self.network.get(dest).accept(x, y)
-        print("END")
 
     def accept(self, x, y):
         self.paquet_queue.extend([x, y])
