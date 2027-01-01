@@ -26,12 +26,13 @@ class SpringDroid:
     def __init__(self, springscript: str):
         self.springscript = springscript.strip()
         self.damage = None
-        self.runner = IntCode(program, iter(self)).runner()
 
     def start(self, command):
-        self.springscript += f"\n{command}\n"
+        script = f"{self.springscript}\n{command}\n"
+        ic = IntCode(program, iter([ord(c) for c in script]))
+
         instructions = ""
-        for c in self.runner:
+        for c in ic.runner():
             if c > 255:
                 self.damage = c
                 continue
@@ -40,10 +41,6 @@ class SpringDroid:
                 # print(instructions)
                 instructions = ""
         return self
-
-    def __iter__(self):
-        for c in self.springscript:
-            yield ord(c)
 
 
 part_one(SpringDroid(springscript_p1).start("WALK").damage)
