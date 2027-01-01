@@ -26,6 +26,9 @@ class ComputerNetwork:
         else:
             return self.computers[n]
 
+    def idle(self):
+        return all(c.idle and len(c.paquet_queue) == 0 for c in self.computers)
+
     async def boot_all(self):
         async with asyncio.TaskGroup() as self.tg:
             for c in self.computers:
@@ -89,10 +92,7 @@ class NATComputer:
     async def boot(self):
         while True:
             await asyncio.sleep(self.wait_time)
-            if all(
-                self.network.get(i).idle and len(self.network.get(i).paquet_queue) == 0
-                for i in range(50)
-            ):
+            if self.network.idle():
                 # print("Network is IDLE")
                 if self.last_paquet[1] == self.last_y_sent:
                     part_two(self.last_y_sent)
